@@ -29,7 +29,7 @@ class _SplashScreenState extends State<SplashView> {
           Container(
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: AssetImage('assets/images/background.png'), // Add your image
+                image: AssetImage('assets/images/splash_logo.png'), // Add your image
                 fit: BoxFit.cover,
               ),
             ),

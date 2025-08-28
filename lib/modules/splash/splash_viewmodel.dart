@@ -6,6 +6,6 @@ class SplashViewmodel extends GetxController {
   @override
   void onInit() {
     super.onInit();
-    username.value = "Munwar Lal"; // Placeholder
+    username.value = "Sumera Gul"; // Placeholder
   }
 }

@@ -5,6 +5,7 @@ import 'package:my_app/routes/app_routes.dart';
 
 void main() {
   runApp(GetMaterialApp(
+    debugShowCheckedModeBanner: false,
     initialBinding: AppBinding(),
     initialRoute: AppRoutes.splash,
     getPages: AppRoutes.routes,

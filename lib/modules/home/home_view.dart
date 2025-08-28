@@ -3,23 +3,48 @@ import 'package:get/get.dart';
 import 'package:my_app/modules/home/home_viewmodel.dart';
 import 'package:my_app/routes/app_routes.dart';
 
+import '../products/product_vieew.dart';
+
 class HomeView extends StatelessWidget {
-  final controller = Get.find<HomeViewModel>();
+  final controller = Get.put(HomeViewModel()); // ensure ViewModel is available
+
+  HomeView({super.key});
+
+  final List<Widget> _pages = [
+    ProductsScreen(), // now uses GetX ViewModel
+
+  ];
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: Obx(() => Text('Welcome ${controller.username.value}'))),
-      body: Center(
-        child: Column(
-          children: [
-            ElevatedButton(
-              onPressed: () => Get.toNamed(AppRoutes.profile),
-              child: Text("Go to Profile"),
-            ),
-          ],
-        ),
+
+    return Obx(() => Scaffold(
+      appBar: AppBar(title: Text('${controller.currentLabel}')),
+      body: IndexedStack(
+        index: controller.selectedIndex.value,
+        children: _pages,
       ),
-    );
+      bottomNavigationBar: BottomNavigationBar(
+        type: BottomNavigationBarType.fixed,
+        currentIndex: controller.selectedIndex.value,
+        onTap: (index) {
+          controller.changeTab(index);
+          // if profile tab clicked, navigate via routes (optional)
+          if (index == 3) {
+            Get.toNamed(AppRoutes.profile);
+          }
+        },
+        items: const [
+          BottomNavigationBarItem(
+              icon: Icon(Icons.shopping_bag), label: "Products"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.category), label: "Categories"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.favorite), label: "Favourites"),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.person), label: "Profile"),
+        ],
+      ),
+    ));
   }
 }
