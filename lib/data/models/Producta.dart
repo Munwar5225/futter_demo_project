@@ -21,6 +21,7 @@ class Product {
     required this.description,
   });
 
+  /// ✅ Convert JSON → Product
   factory Product.fromJson(Map<String, dynamic> json) {
     return Product(
       id: json['id'] ?? 0,
@@ -31,11 +32,39 @@ class Product {
       brand: (json['brand'] ?? "").toString(),
       stock: (json['stock'] ?? "").toString(),
       description: (json['description'] ?? "").toString(),
-
-      // Safe image handling
       imageUrl: (json['images'] as List<dynamic>?)?.isNotEmpty == true
           ? (json['images'] as List<dynamic>)[0].toString()
           : "https://via.placeholder.com/100",
+    );
+  }
+
+  /// ✅ Convert Product → JSON (needed for GetStorage)
+  Map<String, dynamic> toJson() {
+    return {
+      "id": id,
+      "title": title,
+      "category": category,
+      "price": price,
+      "rating": rating,
+      "brand": brand,
+      "stock": stock,
+      "description": description,
+      "images": [imageUrl], // store as list (matches fromJson structure)
+    };
+  }
+
+  /// ✅ Empty product fallback
+  factory Product.empty() {
+    return Product(
+      id: 0,
+      title: "",
+      category: "",
+      price: 0.0,
+      rating: 0.0,
+      brand: "",
+      imageUrl: "https://via.placeholder.com/100",
+      stock: "",
+      description: "",
     );
   }
 }

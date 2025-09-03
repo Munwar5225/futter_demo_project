@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import '../../data/models/Producta.dart';
 import '../../helpers/DetailRow.dart';
+import '../favourites/favouritesController.dart';
 
 class ProductDetailScreen extends StatelessWidget {
   final Product product;
@@ -8,6 +11,9 @@ class ProductDetailScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final controller = Get.put(FavoritesController()); // ensure ViewModel is available
+
+
     Row buildRatingStars(double rating) {
       int fullStars = rating.floor();
       bool hasHalfStar = (rating - fullStars) >= 0.5;
@@ -51,21 +57,19 @@ class ProductDetailScreen extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                   ),
                 ),
-                Row(
-                  children: [
-                    const SizedBox(width: 8), // spacing between price and heart
-                    IconButton(
-                      icon: const Icon(
-                        Icons.favorite_border, // use Icons.favorite if filled
-                        color: Colors.grey,
+                  Obx(() {
+                    bool isFav = controller.isFavorite(product);
+                    return IconButton(
+                      icon: Icon(
+                        isFav ? Icons.favorite : Icons.favorite_border,
+                        color: isFav ? Colors.red : Colors.grey,
                       ),
                       onPressed: () {
-                        // TODO: Handle wishlist/favorite action
+                        controller.toggleFavorite(product);
                       },
-                    ),
+                    );
+                  }),
                   ],
-                ),
-              ],
             ),
             Column(
               crossAxisAlignment: CrossAxisAlignment.start,

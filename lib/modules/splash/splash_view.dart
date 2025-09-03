@@ -71,7 +71,7 @@ class _SplashScreenState extends State<SplashView> {
                       "Boka frisör, massage, skönhetsbehandlingar, friskvård och mycket mer.",
                       style: TextStyle(
                         fontSize: 14,
-                        color: Colors.black,
+                        color: Colors.white,
                       ),
                       textAlign: TextAlign.center,
                     ),
